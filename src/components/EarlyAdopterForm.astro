@@ -108,7 +108,17 @@ const doneMessage = wantsCampaignCode
   const errBox = document.getElementById('ea-error');
   const btn = document.getElementById('ea-submit');
 
+  const track = (name, params) => {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (_) {}
+  };
+
   if (form) {
+    let started = false;
+    form.addEventListener('input', () => {
+      if (!started) { started = true; track('early_adopter_form_start', { form: 'early_adopter' }); }
+    });
+
+    let submitting = false;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       errBox.hidden = true;
@@ -121,6 +131,7 @@ const doneMessage = wantsCampaignCode
         return;
       }
 
+      if (submitting) return; // 二重送信防止
       if (!form.reportValidity()) return;
 
       const payload = {
@@ -155,25 +166,47 @@ const doneMessage = wantsCampaignCode
       });
 
       const original = btn.textContent;
+      submitting = true;
       btn.disabled = true;
       btn.textContent = '送信中…';
+
+      const fail = (msg, reason) => {
+        errBox.textContent = msg;
+        errBox.hidden = false;
+        submitting = false;
+        btn.disabled = false;
+        btn.textContent = original;
+        track('early_adopter_form_submit_error', { form: 'early_adopter', reason: reason });
+      };
+
+      let res;
       try {
-        const res = await fetch(gasUrl, {
+        res = await fetch(gasUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload),
+          redirect: 'follow',
         });
-        if (!res.ok) {
-          throw new Error('HTTP ' + res.status);
-        }
-        form.hidden = true;
-        done.hidden = false;
       } catch (err) {
-        errBox.textContent = '送信できませんでした。時間をおいて再度お試しください。';
-        errBox.hidden = false;
-        btn.disabled = false;
-        btn.textContent = original;
+        fail('送信できませんでした。通信環境をご確認のうえ、時間をおいて再度お試しください。', 'network');
+        return;
       }
+      if (!res.ok) {
+        fail('送信できませんでした（サーバー応答エラー）。時間をおいて再度お試しください。', 'http_' + res.status);
+        return;
+      }
+      // 受付サーバーは失敗時も HTTP 200 を返すため、本文 { ok: true } を確認する。
+      let data = null;
+      try { data = JSON.parse(await res.text()); }
+      catch (err) { fail('送信結果を確認できませんでした。時間をおいて再度お試しください。', 'parse'); return; }
+      if (!data || data.ok !== true) {
+        fail('登録を受け付けられませんでした。時間をおいて再度お試しください。', 'api_not_ok');
+        return;
+      }
+      form.hidden = true;
+      done.hidden = false;
+      submitting = false;
+      track('early_adopter_form_submit_success', { form: 'early_adopter' });
     });
   }
 </script>
