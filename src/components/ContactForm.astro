@@ -11,12 +11,12 @@ const gasUrl = GOOGLE_APPS_SCRIPT_URL;
 <form class="ff" id="ct-form" novalidate>
   <div class="ff-row">
     <label for="ct-name">お名前<span class="ff-opt">任意</span></label>
-    <input type="text" id="ct-name" name="name" autocomplete="name" />
+    <input type="text" id="ct-name" name="name" autocomplete="name" maxlength="100" />
   </div>
 
   <div class="ff-row">
     <label for="ct-email">メールアドレス<span class="ff-req">必須</span></label>
-    <input type="email" id="ct-email" name="email" required autocomplete="email" />
+    <input type="email" id="ct-email" name="email" required autocomplete="email" maxlength="254" />
   </div>
 
   <div class="ff-row">
@@ -33,7 +33,8 @@ const gasUrl = GOOGLE_APPS_SCRIPT_URL;
 
   <div class="ff-row">
     <label for="ct-message">お問い合わせ内容<span class="ff-req">必須</span></label>
-    <textarea id="ct-message" name="message" rows="6" required></textarea>
+    <textarea id="ct-message" name="message" rows="6" required maxlength="2000" aria-describedby="ct-message-hint"></textarea>
+    <span id="ct-message-hint" class="ff-hint">2,000文字以内</span>
   </div>
 
   <div class="ff-checks">
@@ -63,11 +64,33 @@ const gasUrl = GOOGLE_APPS_SCRIPT_URL;
   const errBox = document.getElementById('ct-error');
   const btn = document.getElementById('ct-submit');
 
+  // GA4（PII・本文は送らない。gtag未読込でも安全に無視）
+  const track = (name, params) => {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+    } catch (_) {}
+  };
+
   if (form) {
+    // 入力開始を1回だけ計測（個人情報は含めない）
+    let started = false;
+    form.addEventListener(
+      'input',
+      () => {
+        if (!started) {
+          started = true;
+          track('contact_form_start', { form: 'contact' });
+        }
+      },
+      { once: false }
+    );
+
+    let submitting = false;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       errBox.hidden = true;
 
+      // ハニーポット（Botのみ値が入る）：送信・計測せず完了表示だけ返す
       const hp = form.querySelector('input[name="website"]');
       if (hp && hp.value) {
         form.hidden = true;
@@ -75,13 +98,15 @@ const gasUrl = GOOGLE_APPS_SCRIPT_URL;
         return;
       }
 
+      if (submitting) return; // 二重送信防止
       if (!form.reportValidity()) return;
 
+      const topic = form.inquiry_topic.value || '';
       const payload = {
         type: 'contact',
         name: form.name.value.trim(),
         email: form.email.value.trim(),
-        inquiry_topic: form.inquiry_topic.value,
+        inquiry_topic: topic,
         message: form.message.value.trim(),
         consent_privacy_policy: form.consent_privacy_policy.checked,
         website: hp ? hp.value : '',
@@ -90,22 +115,60 @@ const gasUrl = GOOGLE_APPS_SCRIPT_URL;
       };
 
       const original = btn.textContent;
+      submitting = true;
       btn.disabled = true;
       btn.textContent = '送信中…';
+
+      const fail = (msg, reason) => {
+        errBox.textContent = msg;
+        errBox.hidden = false;
+        submitting = false;
+        btn.disabled = false;
+        btn.textContent = original;
+        // 入力内容はそのまま保持（form.reset は呼ばない）
+        track('contact_form_submit_error', { form: 'contact', reason: reason });
+        errBox.focus && errBox.focus();
+      };
+
+      let res;
       try {
-        await fetch(gasUrl, {
+        res = await fetch(gasUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload),
+          redirect: 'follow',
         });
-        form.hidden = true;
-        done.hidden = false;
       } catch (err) {
-        errBox.textContent = '送信に失敗しました。通信環境をご確認のうえ、時間をおいて再度お試しください。';
-        errBox.hidden = false;
-        btn.disabled = false;
-        btn.textContent = original;
+        // ネットワーク到達不可
+        fail('送信できませんでした。通信環境をご確認のうえ、時間をおいて再度お試しください。', 'network');
+        return;
       }
+
+      if (!res.ok) {
+        fail('送信できませんでした（サーバー応答エラー）。時間をおいて再度お試しください。', 'http_' + res.status);
+        return;
+      }
+
+      // 受付サーバー（Google Apps Script）は失敗時も HTTP 200 を返すため、
+      // 本文の { ok: true } を確認できたときにのみ「受付完了」を表示する。
+      let data = null;
+      try {
+        data = JSON.parse(await res.text());
+      } catch (err) {
+        fail('送信結果を確認できませんでした。お手数ですが時間をおいて再度お試しください。', 'parse');
+        return;
+      }
+
+      if (!data || data.ok !== true) {
+        fail('送信を受け付けられませんでした。時間をおいて再度お試しいただくか、別の方法でのご連絡をご検討ください。', 'api_not_ok');
+        return;
+      }
+
+      // ここに到達 = 受付サーバーが正常に受理（メール配信はサーバー側で実施）
+      form.hidden = true;
+      done.hidden = false;
+      submitting = false;
+      track('contact_form_submit_success', { form: 'contact' });
     });
   }
 </script>
@@ -188,6 +251,10 @@ const gasUrl = GOOGLE_APPS_SCRIPT_URL;
     width: 1px;
     height: 1px;
     overflow: hidden;
+  }
+  .ff-hint {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
   }
   .ff-error {
     margin: 0;
