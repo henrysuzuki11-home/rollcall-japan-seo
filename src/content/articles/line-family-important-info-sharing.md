@@ -75,4 +75,4 @@ A. チャットで平文のまま送るのは避けたい情報の代表です�
 
 ## まとめ
 
-LINEは家族の日常をつなぐ大切な道具。だからこそ、重要情報は「流れる場所」ではなく「残す場所」へ。役割を分けるだけで、便利さと安心は両立できます。守り方の基本は[はじめてのセキュリティ講座](/articles/family-information-security-basics)、何をいつ共有するかは[重要情報はいつ共有するべきか](/articles/when-to-share-important-family-information)をあわせてどうぞ。パスワードや住所など「これは送っていいの？」と具体的に迷ったときは[LINEで送っていい情報・送ってはいけない情報](/articles/line-okutte-ii-dame-joho)で、項目ごとに整理しています。
+LINEは家族の日常をつなぐ大切な道具。だからこそ、重要情報は「流れる場所」ではなく「残す場所」へ。役割を分けるだけで、便利さと安心は両立できます。守り方の基本は[はじめてのセキュリティ講座](/articles/family-information-security-basics)、何をいつ共有するかは[重要情報はいつ共有するべきか](/articles/when-to-share-important-family-information)をあわせてどうぞ。パスワードや住所など「これは送っていいの？」と具体的に迷ったときは[LINEで送っていい情報・送ってはいけない情報](/articles/line-okutte-ii-dame-joho)で、項目ごとに整理しています。長く残す情報を将来の技術変化からも守る考え方は[耐量子暗号（PQC）とは？](/articles/post-quantum-cryptography-family-security)で解説しています。
