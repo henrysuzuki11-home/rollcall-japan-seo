@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FeatureGrid from '../../components/FeatureGrid.astro';
 import { withBase } from '../../utils/url';
 import { IQ121_IOS_URL, IQ121_ANDROID_URL } from '../../consts';
 
@@ -64,6 +65,22 @@ const faqJsonLd = JSON.stringify({
         「親みまもり研究所」を運営する私たちが、日本での正式リリースに向けて準備を進めています。
         現在は、毎日の安否確認に今すぐ使える無料の見守りアプリ<a href={withBase('/app')}>「Roll Call」</a>を公開しています。
       </p>
+
+      <FeatureGrid
+        theme="brand"
+        columns={3}
+        eyebrow="IQ121でできること"
+        heading="家族の「記録」と「もしも」を、ひとつに"
+        lead="写真やレシピの記録から、大切な情報の整理・共有まで。暮らしの中で少しずつ役立つ機能がそろっています。"
+        items={[
+          { icon: 'paw', title: 'ペットの健康記録', text: '通院・ワクチン・マイクロチップ・写真を一か所に。いざというとき家族が引き継げます。', href: '/articles/iq121-pet-health-records' },
+          { icon: 'album', title: '写真・動画アルバム', text: '家族やペットの思い出を、テーマごとのアルバムに整理して残せます。', href: '/articles/iq121-family-photo-album' },
+          { icon: 'meal', title: '家族のレシピ', text: '料理写真から「秘伝レシピ」を、母の味・実家の味として記録できます。', href: '/articles/iq121-recipe-kinou' },
+          { icon: 'document', title: '重要な書類・情報の整理', text: 'もしものときに家族が困らないよう、大切な情報をやさしく整理しておけます。', href: '/articles/seizenseiri-family-info' },
+          { icon: 'share', title: '家族との情報共有', text: '必要な相手に、必要なタイミングで。家族と記録を共有できます。' },
+          { icon: 'future', title: '将来の引き継ぎ', text: '「すぐ」「指定日時」「ご逝去後」など、共有のタイミングを選んで残せます。' },
+        ]}
+      />
 
       <h2>IQ121 の日本展開について</h2>
       <p>
@@ -130,7 +147,7 @@ const faqJsonLd = JSON.stringify({
         より使いやすい形への進化を予定しています。
       </p>
       <p class="iq-note">
-        機能ごとの使い方は、<a href={withBase('/articles/iq121-pet-health-records')}>ペットの健康記録をアプリで管理する使い方</a>、<a href={withBase('/articles/iq121-family-photo-album')}>写真・動画アルバム機能の使い方</a>、<a href={withBase('/articles/iq121-recipe-kinou')}>レシピ機能の使い方</a>でそれぞれ解説しています。
+        機能ごとのくわしい使い方は、上の「IQ121でできること」の各カードからご覧いただけます。
       </p>
       <div class="iq-applinks">
         <a

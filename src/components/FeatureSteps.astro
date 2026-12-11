@@ -1,0 +1,127 @@
+---
+interface Step {
+  title: string;
+  text: string;
+}
+interface Props {
+  steps: Step[];
+  theme?: 'pet' | 'album' | 'brand';
+  eyebrow?: string;
+  heading?: string;
+}
+const { steps, theme = 'brand', eyebrow, heading } = Astro.props;
+---
+<section class="steps" data-theme={theme}>
+  {heading && (
+    <header class="steps-head">
+      {eyebrow && <p class="steps-eyebrow">{eyebrow}</p>}
+      <h2 class="steps-heading">{heading}</h2>
+    </header>
+  )}
+  <ol class="steps-list">
+    {steps.map((s, i) => (
+      <li class="step">
+        <span class="step-num" aria-hidden="true">{i + 1}</span>
+        <div class="step-body">
+          <h3 class="step-title">{s.title}</h3>
+          <p class="step-text">{s.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .steps {
+    --accent: var(--color-primary);
+    --accent-dark: var(--color-primary-dark);
+    --chip-bg: var(--color-primary-light);
+    margin: 2.4rem 0;
+  }
+  .steps[data-theme='pet'] {
+    --accent: #a9743a;
+    --accent-dark: #7c5120;
+    --chip-bg: #f2e5d2;
+  }
+  .steps[data-theme='album'] {
+    --accent: #5560d8;
+    --accent-dark: #3e46a8;
+    --chip-bg: #e6e8fb;
+  }
+  .steps-head {
+    text-align: center;
+    margin-bottom: 1.3rem;
+  }
+  .steps-eyebrow {
+    margin: 0 0 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+  .steps-heading {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    margin: 0;
+    padding: 0;
+    border: none;
+    color: var(--color-text);
+  }
+  .steps-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.95rem;
+  }
+  .step {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: 1.3rem 1.15rem;
+    box-shadow: 0 1px 2px var(--color-shadow);
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--chip-bg);
+    color: var(--accent-dark);
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 0.7rem;
+  }
+  .step-title {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 0.35rem;
+    padding: 0;
+    border: none;
+    color: var(--color-text);
+  }
+  .step-text {
+    font-size: 0.86rem;
+    line-height: 1.75;
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+  @media (max-width: 720px) {
+    .steps-list {
+      grid-template-columns: 1fr;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 0.9rem;
+      align-items: start;
+    }
+    .step-num {
+      margin-bottom: 0;
+    }
+  }
+</style>

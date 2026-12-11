@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import DownloadButtons from '../components/DownloadButtons.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
 import { withBase } from '../utils/url';
 import { APP_NAME, IQ121_IOS_URL, IQ121_ANDROID_URL, APP_IOS_URL, APP_ANDROID_URL } from '../consts';
 
@@ -105,6 +106,17 @@ const breadcrumbs = [
         対応しています。ユーザーのプライベートな情報は暗号化され、開発者や運営者が内容を
         直接確認できない設計です。くわしくは<a href={withBase('/iq121-japan')}>IQ121 Japanのご案内</a>をご覧ください。
       </p>
+
+      <FeatureGrid
+        theme="brand"
+        columns={3}
+        heading="IQ121を使う理由"
+        items={[
+          { icon: 'paw', title: 'ペットの記録', text: '通院・ワクチン・写真を一か所に。いざというとき家族が引き継げます。', href: '/articles/iq121-pet-health-records' },
+          { icon: 'album', title: '家族の写真', text: '思い出をテーマごとのアルバムに整理して、家族で見返せます。', href: '/articles/iq121-family-photo-album' },
+          { icon: 'document', title: '大切な書類', text: 'もしものときに家族が困らないよう、重要な情報をやさしく整理。', href: '/articles/seizenseiri-family-info' },
+        ]}
+      />
       <div class="iq-links">
         <a
           class="iq-link-btn"

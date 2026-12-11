@@ -74,3 +74,6 @@ Creative/source-images/**/*.HEIC
 # Screenshots: raw app screenshots may contain personal photos / flight / album names — keep local only.
 Screenshots/
 screenshots/
+
+# Design review screenshots — local evidence only.
+Creative/reviews/
