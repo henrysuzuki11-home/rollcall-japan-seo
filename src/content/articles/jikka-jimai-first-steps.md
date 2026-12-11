@@ -26,7 +26,7 @@ affiliateServices: ["ihinseiri-110", "life-reset", "r-cleaning"]
 
 ## ステップ2：思い出の品は家族で
 
-写真・手紙・人形・骨董品は、一人で判断せず家族で。捨てづらい人形や価値の分からない骨董品は、供養・譲渡・買取という選択肢もあります（[人形の整理](/articles/doll-ihin-seiri)／[骨董品の整理](/articles/antiques-parents-house)）。
+写真・手紙・人形・骨董品は、一人で判断せず家族で。捨てづらい人形や価値の分からない骨董品は、供養・譲渡・買取という選択肢もあります（[人形の整理](/articles/doll-ihin-seiri)／[骨董品の整理](/articles/antiques-parents-house)）。親の着物が大量に出てきたときは[実家の着物の整理・買取方法](/articles/jikka-kimono-seiri-kaitori)、引き継げない仏壇の扱いに迷うときは[実家の仏壇の供養・処分方法と費用の考え方](/articles/jikka-butsudan-kuyo-shobun)も参考になります。
 
 ## ステップ3・4：日用品と大型のもの
 
