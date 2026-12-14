@@ -1,0 +1,254 @@
+---
+// 記事の共有・リアクションUI（マークアップのみ）。
+// 挙動は ArticleLayout の単一インラインスクリプトが data 属性で委譲処理する
+// （SNSの常時読み込みSDKは使わず、通常の共有リンク＋最小JS）。
+interface Props {
+  variant: 'top' | 'bottom';
+  url: string; // 絶対canonical URL
+  title: string;
+  slug: string;
+  category: string;
+  sensitive?: boolean;
+}
+const { variant, url, title, slug, category, sensitive = false } = Astro.props;
+
+const enc = encodeURIComponent;
+const lineUrl = `https://social-plugins.line.me/lineit/share?url=${enc(url)}`;
+const xUrl = `https://twitter.com/intent/tweet?text=${enc(title)}&url=${enc(url)}`;
+const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`;
+
+const bottomHeading = sensitive
+  ? '同じ状況で悩む方に、この記事が役立つかもしれません'
+  : '大切な人にも、この記事を届けませんか？';
+---
+
+<section
+  class={`share share--${variant}`}
+  data-share-root
+  data-pos={variant}
+  data-slug={slug}
+  data-category={category}
+  aria-label="この記事を共有"
+>
+  {variant === 'bottom' && <h2 class="share-heading">{bottomHeading}</h2>}
+  {variant === 'top' && <span class="share-label">共有：</span>}
+
+  <div class="share-btns">
+    <a
+      class="share-btn share-btn--line"
+      href={lineUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-share="line"
+      aria-label="LINEで送る"
+    >
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 5.6 2 10.1c0 4 3.6 7.4 8.4 8 .3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6s5.9-3.5 8.1-6c1.5-1.6 2.2-3.3 2.2-5C22.4 5.6 17.9 2 12 2z"/></svg>
+      <span>LINE</span>
+    </a>
+    <a
+      class="share-btn share-btn--x"
+      href={xUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-share="x"
+      aria-label="Xでポストする"
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.3 8.3L23.2 22h-6.6l-5.2-6.8L5.5 22H2.4l7.8-8.9L1.1 2h6.8l4.7 6.2L18.9 2zm-1.1 18h1.7L7.3 3.8H5.4L17.8 20z"/></svg>
+      <span>X</span>
+    </a>
+    <a
+      class="share-btn share-btn--fb"
+      href={fbUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-share="facebook"
+      aria-label="Facebookでシェアする"
+    >
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+      <span>Facebook</span>
+    </a>
+    <button
+      type="button"
+      class="share-btn share-btn--copy"
+      data-share="copy"
+      data-copy-url={url}
+      aria-label="記事のURLをコピー"
+    >
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+      <span class="share-copy-label">URLコピー</span>
+    </button>
+    <button
+      type="button"
+      class="share-btn share-btn--native"
+      data-share="native"
+      data-share-title={title}
+      data-share-url={url}
+      aria-label="その他の方法で共有"
+      hidden
+    >
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.3M8.2 13.2l7.6 4.3"/></svg>
+      <span>共有</span>
+    </button>
+  </div>
+
+  {variant === 'bottom' && (
+    <div class="helpful" data-helpful-root data-slug={slug} data-category={category}>
+      <p class="helpful-q">この記事は役に立ちましたか？</p>
+      <button type="button" class="helpful-btn" data-helpful-btn aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3zm0 0l4-8a2 2 0 0 1 2 2v3h5.5a2 2 0 0 1 2 2.4l-1.3 6A2 2 0 0 1 17.2 20H7"/></svg>
+        <span class="helpful-btn-label">役に立った</span>
+      </button>
+      <p class="helpful-thanks" data-helpful-thanks hidden>ありがとうございます。今後の記事制作に活用します。</p>
+    </div>
+  )}
+</section>
+
+<style>
+  .share {
+    --line: #06c755;
+    --x: #000;
+    --fb: #1877f2;
+  }
+  .share--top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.6rem;
+  }
+  .share--bottom {
+    margin: 2.6rem 0 1.5rem;
+    padding: 1.6rem 1.4rem;
+    background: var(--color-primary-tint);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    text-align: center;
+  }
+  .share-label {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-weight: 700;
+  }
+  .share-heading {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    line-height: 1.5;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: none;
+    color: var(--color-text);
+  }
+  .share-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    justify-content: center;
+  }
+  .share--top .share-btns {
+    justify-content: flex-start;
+  }
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 40px;
+    padding: 0.5rem 0.85rem;
+    border-radius: 9px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  }
+  .share-btn:hover {
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+  /* [hidden] は .share-btn の display:inline-flex に負けるため明示的に打ち消す
+     （Web Share API 非対応ブラウザでは「共有」ボタンを出さない）。 */
+  .share-btn[hidden] {
+    display: none;
+  }
+  .share-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .share-btn--line {
+    background: var(--line);
+    border-color: var(--line);
+    color: #fff;
+  }
+  .share-btn--x {
+    background: var(--x);
+    border-color: var(--x);
+    color: #fff;
+  }
+  .share-btn--fb {
+    background: var(--fb);
+    border-color: var(--fb);
+    color: #fff;
+  }
+  .share-btn--copy,
+  .share-btn--native {
+    color: var(--color-primary-dark);
+  }
+  .share-btn--copy.is-copied {
+    background: var(--color-primary-light);
+    border-color: var(--color-primary);
+  }
+  .share--top .share-btn span:not(.share-copy-label) {
+    /* keep labels on top bar too for clarity */
+  }
+
+  .helpful {
+    margin-top: 1.5rem;
+    padding-top: 1.3rem;
+    border-top: 1px dashed var(--color-border);
+  }
+  .helpful-q {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 0.8rem;
+  }
+  .helpful-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.6rem 1.4rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-primary);
+    background: var(--color-surface);
+    color: var(--color-primary-dark);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+  .helpful-btn:hover {
+    transform: translateY(-1px);
+  }
+  .helpful-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .helpful-btn[aria-pressed='true'] {
+    background: var(--color-primary);
+    color: #fff;
+  }
+  .helpful-thanks {
+    margin: 0.9rem 0 0;
+    font-size: 0.9rem;
+    color: var(--color-primary-dark);
+    font-weight: 700;
+  }
+
+  @media (max-width: 480px) {
+    .share-btn span {
+      font-size: 0.8rem;
+    }
+  }
+</style>

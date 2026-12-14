@@ -11,6 +11,7 @@ interface Props {
   canonical?: string;
   ogType?: string;
   image?: string;
+  imageAlt?: string;
   publishDate?: Date;
   modifiedDate?: Date;
   noindex?: boolean;
@@ -24,6 +25,7 @@ const {
   canonical,
   ogType = 'website',
   image,
+  imageAlt,
   publishDate,
   modifiedDate,
   noindex,
@@ -41,6 +43,7 @@ const {
       canonical={canonical}
       ogType={ogType}
       image={image}
+      imageAlt={imageAlt}
       publishDate={publishDate}
       modifiedDate={modifiedDate}
       noindex={noindex}

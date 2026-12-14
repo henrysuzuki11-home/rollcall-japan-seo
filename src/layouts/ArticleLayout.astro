@@ -1,9 +1,10 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { getCategory } from '../consts';
+import { getCategory, SITE_URL } from '../consts';
 import { withBase } from '../utils/url';
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ArticleShare from '../components/ArticleShare.astro';
 import AppCta from '../components/AppCta.astro';
 import RelatedArticles from '../components/RelatedArticles.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -23,6 +24,14 @@ const { article } = Astro.props;
 const { title, description, category, pubDate, updatedDate, author, tags, heroImage, faq, affiliateServices, valueCommerceAds, a8SeasonalAds, a8SeasonalKind, a8SeasonalHeading } =
   article.data;
 const cat = getCategory(category);
+// 共有用の絶対URL（canonicalと一致。UTM等は付けない）。
+const shareUrl = `${SITE_URL}/articles/${article.slug}`;
+// 看取り・死後対応・相続・実家じまい等のセンシティブ記事は共有文言をやわらげる。
+const isSensitive =
+  category === 'important-info' ||
+  /(nakunattara|sougi|souzoku|butsudan|jimai|ihin|izoku|owakare|seizenseiri|shukatsu)/.test(
+    article.slug
+  );
 // 実際に「表示される」広告があるかで判定（審査中VCや不明idを除外）。
 const activeVCAds = getVCAdsByIds(valueCommerceAds, article.slug);
 const activeA8SeasonalAds = getA8SeasonalAdsByIds(a8SeasonalAds);
@@ -103,6 +112,7 @@ const breadcrumbs = [
   canonical={`/articles/${article.slug}`}
   ogType="article"
   image={heroImage}
+  imageAlt={title}
   publishDate={pubDate}
   modifiedDate={updatedDate}
   structuredDataType="article"
@@ -146,6 +156,15 @@ const breadcrumbs = [
         </div>
       </header>
 
+      <ArticleShare
+        variant="top"
+        url={shareUrl}
+        title={title}
+        slug={article.slug}
+        category={category}
+        sensitive={isSensitive}
+      />
+
       <div class="prose article-body">
         <slot />
       </div>
@@ -159,6 +178,15 @@ const breadcrumbs = [
           </ul>
         )
       }
+
+      <ArticleShare
+        variant="bottom"
+        url={shareUrl}
+        title={title}
+        slug={article.slug}
+        category={category}
+        sensitive={isSensitive}
+      />
     </article>
 
         <div class="prose">
@@ -218,6 +246,160 @@ const breadcrumbs = [
       </aside>
     </div>
   </div>
+
+  {/* 共有・リアクションの挙動（記事ページで1回だけ・data属性で委譲）。
+      SNSの常時SDKは読み込まず、通常の共有リンク＋最小JSで実装。
+      個人情報・フォーム入力はGA4に送らない。gtagが無くても機能は動く。 */}
+  <script is:inline>
+    (function () {
+      function ga(name, params) {
+        if (typeof window.gtag === 'function') window.gtag('event', name, params);
+      }
+      function meta(el) {
+        var root = el.closest('[data-share-root]');
+        return {
+          slug: root ? root.getAttribute('data-slug') || '' : '',
+          category: root ? root.getAttribute('data-category') || '' : '',
+          pos: root ? root.getAttribute('data-pos') || '' : '',
+        };
+      }
+
+      // 標準共有（Web Share API）ボタンは対応時のみ表示。
+      if (navigator.share) {
+        document.querySelectorAll('.share-btn--native[hidden]').forEach(function (b) {
+          b.removeAttribute('hidden');
+        });
+      }
+
+      var lastShare = { k: '', t: 0 };
+      document.addEventListener('click', function (e) {
+        var t = e.target instanceof Element ? e.target.closest('[data-share]') : null;
+        if (!t) return;
+        var method = t.getAttribute('data-share');
+        var m = meta(t);
+
+        // コピー：実際に成功したときだけ計測。
+        if (method === 'copy') {
+          e.preventDefault();
+          var url = t.getAttribute('data-copy-url') || location.href;
+          var done = function () {
+            t.classList.add('is-copied');
+            var lab = t.querySelector('.share-copy-label');
+            if (lab) {
+              var prev = lab.textContent;
+              lab.textContent = 'コピーしました';
+              setTimeout(function () {
+                lab.textContent = prev;
+                t.classList.remove('is-copied');
+              }, 2000);
+            }
+            ga('article_link_copy', {
+              article_slug: m.slug,
+              article_category: m.category,
+              button_position: m.pos,
+              content_type: 'article',
+            });
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(function () {});
+          } else {
+            try {
+              var ta = document.createElement('textarea');
+              ta.value = url;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'absolute';
+              ta.style.left = '-9999px';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+              done();
+            } catch (err) {}
+          }
+          return;
+        }
+
+        // 標準共有：成功（resolve）時のみ計測。キャンセルは計測しない。
+        if (method === 'native') {
+          e.preventDefault();
+          if (!navigator.share) return;
+          navigator
+            .share({
+              title: t.getAttribute('data-share-title') || document.title,
+              url: t.getAttribute('data-share-url') || location.href,
+            })
+            .then(function () {
+              ga('article_share', {
+                share_method: 'native',
+                article_slug: m.slug,
+                article_category: m.category,
+                button_position: m.pos,
+                content_type: 'article',
+              });
+            })
+            .catch(function () {});
+          return;
+        }
+
+        // LINE / X / Facebook：リンクは別タブで開く。クリックを共有として計測（二重発火防止）。
+        var now = Date.now();
+        var key = method + '|' + m.pos;
+        if (key === lastShare.k && now - lastShare.t < 800) return;
+        lastShare = { k: key, t: now };
+        ga('article_share', {
+          share_method: method,
+          article_slug: m.slug,
+          article_category: m.category,
+          button_position: m.pos,
+          content_type: 'article',
+        });
+      });
+
+      // 「役に立った」：localStorageで記事単位に保持・取り消し対応。
+      document.querySelectorAll('[data-helpful-root]').forEach(function (root) {
+        var btn = root.querySelector('[data-helpful-btn]');
+        var thanks = root.querySelector('[data-helpful-thanks]');
+        if (!btn) return;
+        var slug = root.getAttribute('data-slug') || '';
+        var category = root.getAttribute('data-category') || '';
+        var key = 'oyamimamori:helpful:' + slug;
+        var storageOk = true;
+        function read() {
+          try {
+            return localStorage.getItem(key) === '1';
+          } catch (e) {
+            storageOk = false;
+            return false;
+          }
+        }
+        function paint(on) {
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          if (thanks) thanks.hidden = !on;
+        }
+        paint(read());
+        btn.addEventListener('click', function () {
+          var on = btn.getAttribute('aria-pressed') === 'true';
+          if (on) {
+            if (storageOk) try { localStorage.removeItem(key); } catch (e) {}
+            paint(false);
+            ga('article_helpful_undo', {
+              article_slug: slug,
+              article_category: category,
+              content_type: 'article',
+            });
+          } else {
+            if (storageOk) try { localStorage.setItem(key, '1'); } catch (e) {}
+            paint(true);
+            ga('article_helpful', {
+              article_slug: slug,
+              article_category: category,
+              content_type: 'article',
+            });
+          }
+        });
+      });
+    })();
+  </script>
 </BaseLayout>
 
 <style>
