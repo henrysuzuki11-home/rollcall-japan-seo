@@ -66,4 +66,4 @@ A. 鍵や財布と同様、置き忘れ対策には有効です。ただしタ�
 
 スマホの紛失は、誰にでも起こり得ます。基本設定で自分を守り、「家族が最低限知っておくべき情報」を整理して共有の仕方を決めておけば、慌てずに対処できます。情報の守り方の基本は[はじめてのセキュリティ講座](/articles/family-information-security-basics)もあわせてどうぞ。
 
-スマホに届く迷惑メール・スパムSMSへの備えは、[親のスマホを狙う詐欺・迷惑SMS対策](/articles/oya-phishing-taisaku)で解説しています。
+スマホに届く迷惑メール・スパムSMSへの備えは、[親のスマホを狙う詐欺・迷惑SMS対策](/articles/oya-phishing-taisaku)で、スマホは無事でも銀行アプリやサービス側が止まったときの備えは[銀行やスーパーがサイバー攻撃を受けたら？](/articles/cyberattack-family-preparedness)で解説しています。

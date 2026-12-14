@@ -149,7 +149,7 @@ PQCへの切り替えの多くはサービス提供者側の仕事です。個�
 3. **フィッシングに注意する**：「暗号が危ない」「今すぐ対策を」とあおる連絡こそ疑いましょう。[親のスマホを狙う詐欺・迷惑SMS対策](/articles/oya-phishing-taisaku)で手口を紹介しています。
 4. **安全なバックアップを持つ**：大切な写真や書類は、複数の場所に保管しておきます。
 
-基本の全体像は[家族の大切な情報を守るために｜はじめてのセキュリティ講座](/articles/family-information-security-basics)にまとめています。
+銀行アプリやお店のサービスがサイバー攻撃で止まったときの備えは[銀行やスーパーがサイバー攻撃を受けたら？](/articles/cyberattack-family-preparedness)、基本の全体像は[家族の大切な情報を守るために｜はじめてのセキュリティ講座](/articles/family-information-security-basics)にまとめています。
 
 ## よくある質問（FAQ）
 

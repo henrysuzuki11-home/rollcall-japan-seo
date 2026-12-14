@@ -38,7 +38,7 @@ heroImage: "/images/articles/oya-moshimo-joho-kyoyu.webp"
 
 ## 「連絡が取れる」備えもセットで
 
-情報を共有しても、いざというとき**連絡そのものが取れる**ことが前提になります。停電や災害時の連絡手段は[停電・通信障害でも家族と連絡を取る方法](/articles/teiden-tsushin-shougai-renraku)、日ごろの見守りの仕組みは[安否確認アプリとは](/articles/anpi-kakunin-app-towa)、実際に無料で試せるアプリは[こちら](/app)もあわせてご覧ください。
+情報を共有しても、いざというとき**連絡そのものが取れる**ことが前提になります。停電や災害時の連絡手段は[停電・通信障害でも家族と連絡を取る方法](/articles/teiden-tsushin-shougai-renraku)、銀行アプリなどのサービスが止まったときの備えは[銀行やスーパーがサイバー攻撃を受けたら？](/articles/cyberattack-family-preparedness)、日ごろの見守りの仕組みは[安否確認アプリとは](/articles/anpi-kakunin-app-towa)、実際に無料で試せるアプリは[こちら](/app)もあわせてご覧ください。
 
 ## よくある質問（FAQ）
 
