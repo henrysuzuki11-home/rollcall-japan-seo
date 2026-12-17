@@ -66,6 +66,13 @@ const faqJsonLd = JSON.stringify({
         現在は、毎日の安否確認に今すぐ使える無料の見守りアプリ<a href={withBase('/app')}>「Roll Call」</a>を公開しています。
       </p>
 
+      <p class="iq-hero-cta">
+        <a href={withBase('/app')}>▶ まずは無料の見守りアプリ「Roll Call」を見る</a>
+      </p>
+      <p class="iq-hero-cta__note">
+        「何ができるか」を先に知りたい方は、下の「IQ121でできること」からご覧いただけます。
+      </p>
+
       <FeatureGrid
         theme="brand"
         columns={3}
@@ -225,6 +232,31 @@ const faqJsonLd = JSON.stringify({
     font-size: 1.05rem;
     line-height: 1.9;
     color: var(--color-text);
+  }
+  .iq-hero-cta {
+    margin: 1.1rem 0 0.3rem;
+  }
+  .iq-hero-cta a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.6rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    background: var(--color-primary);
+    color: #fff;
+    border: 1px solid var(--color-primary);
+  }
+  .iq-hero-cta a:hover {
+    text-decoration: none;
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+  }
+  .iq-hero-cta__note {
+    font-size: 0.84rem;
+    color: var(--color-text-muted);
+    margin: 0 0 0.6rem;
   }
   .iq-dir {
     line-height: 1.9;
