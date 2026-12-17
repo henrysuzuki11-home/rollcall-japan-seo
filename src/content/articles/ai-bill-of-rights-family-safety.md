@@ -3,10 +3,10 @@ title: AI時代に親と家族をどう守る？米国「AI Bill of Rights」提
 description: 2026年12月16日、米下院民主党が「AI Bill of Rights」を公表しました。成立した法律ではなく、今後の立法に向けた政策提案です。なりすまし・個人情報・医療やお金の重要な判断という3つの論点から、日本の家族が今日からできる備えをやさしく解説します。
 category: family-security
 tags: [AI, なりすまし詐欺, 個人情報, ディープフェイク, 生成AI, 家族の備え]
-pubDate: 2026-12-17
+pubDate: 2026-12-18
 author: 親みまもり研究所 編集部
 heroImage: "/images/articles/ai-bill-of-rights-family-safety.webp"
-draft: true
+draft: false
 faq:
   - q: 米国で「AI Bill of Rights」という法律が成立したのですか？
     a: いいえ。2026年12月16日（米国時間）に米下院民主党のAI委員会が公表した政策の枠組みで、成立・施行された法律ではありません。発表では、2027年からの第120議会の初期に下院で決議案を採決する予定とされています。決議案の採決は、個別の法律を作る手続きとは別です。
