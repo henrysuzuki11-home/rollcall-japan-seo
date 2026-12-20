@@ -1,7 +1,7 @@
 # 親みまもり研究所 記事 Listing / ヘルスチェックレポート — 2026-12-20
 
 対象: https://www.oyamimamori.jp/ ／ `src/content/articles/*.md(x)`（Astro）
-> 記事数・構成・アフィリは **2026-12-20 時点のリポジトリ実測**。GSC/GA4 数値は **最新取得分 2026-12-11**。
+> 記事数・構成・アフィリは **2026-12-20 時点のリポジトリ実測**。GSC/GA4/PageSpeed/URL検査は **2026-12-20 に新規取得（本日フェッチ）**。
 
 ## 1. 記事数・構成
 
@@ -39,29 +39,31 @@
 
 **判定：開示欠落0・広告量制限あり・掲載記事限定ガードあり・MANOMAは成果条件未確認につき保留＝クリーン（指摘なし）。**
 
-## 3. /app 導線（最優先KPI）の状況（GA4・2026-12-11取得）
+## 3. /app 導線（最優先KPI）の状況（GA4・2026-12-20取得）
 
-- /app/ ページビュー **8**／/categories/app-guide/ **10**／app_page_cta_click・app_store_click・google_play_click **いずれも0**。
+- /app/ ページビュー **16**／/categories/app-guide/ **10**／app_page_cta_click・app_store_click・google_play_click **いずれも0**。
 - ⚠ **ページは見られているがダウンロード系クリックが0**（12-06から継続）。CTAの位置・文言が最大の改善点。
-- `iq121-japan` は 348imp/3click（CTR0.9%）と露出大・流入薄＝導線強化余地。
+- `iq121-japan` は 374imp/5click（CTR約1.3%）と露出大・流入薄＝導線強化余地。
 
-## 4. コンテンツの勝ち筋（GSC 直近28日・2026-12-11取得）
+## 4. コンテンツの勝ち筋（GSC 直近28日・2026-12-20取得）
 
-- **ペット（看取り）クラスタが突出**：`jikka-pet-nakunattara` 18click/499imp（6.6位）、「実家の犬が死んだ 帰省」4.4位・「実家の猫が死んだ」4.0位。
-- **LINE/情報安全**：`line-family-important-info-sharing` 8click/246imp（7.2位）、「lineでパスワード送る危険」8.7位。
-- **GPS見守り比較**：`mimamori-gps-hikaku` 5click/127imp（22.2位）＝TOP10化の余地大（12-19に比較表/FAQ拡充済み）。
-- **トップページ**：16click/29imp（CTR55%）＝指名・ブランド流入が堅調。
+- **情報安全（LINE）クラスタが急伸**：`line-okutte-ii-dame-joho` **22click/626imp** が新トップ、`line-family-important-info-sharing` 17click/320imp、「lineで住所 送っても大丈夫」5.1位。
+- **ペット（看取り）クラスタが引き続き突出**：`jikka-pet-nakunattara` 20click/628imp、「実家の犬が死んだ 帰省」3.6位・「実家の猫が死んだ」4.2位。
+- **GPS見守り比較**：`mimamori-gps-hikaku` 5click/124imp＝TOP10化の余地大（12-19に比較表/FAQ拡充済み）。
+- **トップページ**：28click/46imp（CTR約61%）＝指名・ブランド流入が堅調。
+- サイト全体：impressions 3,797・clicks 121（前回12-11取得比で impression +60%・click +95%）。
 
-## 5. 技術SEO・インデックス（2026-12-11取得）
+## 5. 技術SEO・インデックス（2026-12-20取得）
 
-- URL検査14件すべて PASS（Submitted and indexed・INDEXING_ALLOWED）。sitemap-index.xml 警告0/エラー0。
-- PageSpeed：CLS全URL 0。モバイルで最も重いのは **記事一覧 /articles/（LCP≈3.6s）**＝要確認。個別記事は良好。
+- URL検査13件すべて PASS（Submitted and indexed・INDEXING_ALLOWED・robots ALLOWED・fetch SUCCESSFUL）。sitemap 2本とも送信/状態確認OK。
+- PageSpeed：CLS全URL 0。記事一覧 /articles/ は **LCP 2.78s・perf 96** に改善（前回3.6s/85）。モバイル最重は furusato-tax-with-parents（LCP 3.51s）＝ヒーロー画像要確認。個別記事は概ね良好。
 - **GSC再クロール推奨URL（12-17以降に更新）**：
   - https://www.oyamimamori.jp/articles/kazoku-smartphone-security/ （.md→.mdx化＋ESET掲載）
   - https://www.oyamimamori.jp/articles/mimamori-camera-hikaku/ （見守り役割整理・MANOMA比較追記）
   - https://www.oyamimamori.jp/articles/mimamori-gps-hikaku/ （比較表/FAQ拡充）
   - https://www.oyamimamori.jp/articles/ai-bill-of-rights-family-safety/ （新規公開）
 - **A8広告掲載URL提出対象（公開後・運営者が実施）**：ESET https://www.oyamimamori.jp/articles/kazoku-smartphone-security/ 。MANOMAは掲載保留のため提出なし。
+- 参考：kazoku-smartphone-security は本日時点 82imp/0click＝改修（12-19）の効果は次回フェッチで計測。
 
 ## 6. 次アクション（提案 / 週次レポート連動）
 1. **/app CTAの位置・文言見直し**（PVはあるがクリック0の是正＝最優先KPI）。
@@ -69,4 +71,4 @@
 3. GPS見守り（22位）・一人暮らし（46位）など 11〜46位ページの効果を次回フェッチで計測、TOP10到達を確認。
 4. MANOMA「親の見守りセット」の専用A8素材・成果対象を運営者が確認後、掲載方針を再検討。
 
-_注: 本番記事の公開・修正は人間確認後。通常記事にGoogle Indexing APIは使用しない。GSC/GA4は2026-12-11取得が最新。push・本番deployは未実施。_
+_注: 本番記事の公開・修正は人間確認後。通常記事にGoogle Indexing APIは使用しない。GSC/GA4/PageSpeedは2026-12-20本日フェッチ。push・本番deployは未実施。_
