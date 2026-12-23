@@ -85,7 +85,14 @@ def main():
                 field_name="pagePath",
                 string_filter=Filter.StringFilter(
                     match_type=Filter.StringFilter.MatchType.CONTAINS, value="/app"))))
-        click_events = ["app_store_click", "google_play_click", "app_page_cta_click"]
+        # サイトで実際に発火している data-ga 由来のクリック系イベントを網羅的に計測し、
+        # 「クリック0」が本当に未クリックか、計測漏れかを切り分けられるようにする。
+        click_events = [
+            "app_store_click", "google_play_click", "app_page_cta_click",
+            "iq121_ios_click", "iq121_android_click",
+            "iq121_early_adopter_click", "iq121_campaign_code_click",
+            "investor_cta_click",
+        ]
         app_events = _run_report(
             client, prop, ["date", "eventName"], ["eventCount"], start, end,
             dim_filter=FilterExpression(filter=Filter(
