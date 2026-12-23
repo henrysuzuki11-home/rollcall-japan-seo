@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import IQ121InvestorForm from '../../components/IQ121InvestorForm.astro';
+import { withBase } from '../../utils/url';
 
 const breadcrumbs = [
   { name: 'ホーム', url: '/' },
@@ -20,18 +21,88 @@ const breadcrumbs = [
     <Breadcrumbs crumbs={breadcrumbs} />
 
     <article class="prose inv-page">
-      <p class="iq-eyebrow">IQ121 Japan / Contact</p>
-      <h1>投資家・事業提携の方へ</h1>
+      <p class="iq-eyebrow">IQ121 Japan / 事業・投資家の方へ</p>
+      <h1>IQ121の事業について問い合わせる</h1>
       <p class="iq-lead">
-        IQ121 Japan の事業に関するお問い合わせを受け付けています。
-        投資家・事業会社・VC / CVC・Family Office・法人連携・メディアなど、
-        目的に応じて以下のフォームよりご連絡ください。
+        IQ121 の事業内容の確認や、個別の面談をご希望の方のための窓口です。
+        個人投資家・エンジェル投資家・事業会社をはじめ、VC / CVC・Family Office・法人連携・メディアの方も、
+        このページからご連絡いただけます。
+      </p>
+
+      <div class="inv-how">
+        <div class="inv-how__item">
+          <span class="inv-how__num">1</span>
+          <div>
+            <h2>どなたのための窓口か</h2>
+            <p>
+              IQ121 の事業・プロダクトに関心をお持ちの、個人投資家・エンジェル投資家・事業会社の方などを想定した窓口です。
+              一般の方のアプリ利用は<a href={withBase('/app')}>こちら</a>、先行案内の登録は
+              <a href={withBase('/iq121-japan/early-adopter')}>先行案内登録</a>をご利用ください。
+            </p>
+          </div>
+        </div>
+        <div class="inv-how__item">
+          <span class="inv-how__num">2</span>
+          <div>
+            <h2>お問い合わせ後の流れ</h2>
+            <p>
+              いただいた内容を確認のうえ、担当より個別にご連絡します。まずは事業内容のご説明や、
+              オンライン等での面談のご相談から進めさせていただきます。
+            </p>
+          </div>
+        </div>
+        <div class="inv-how__item">
+          <span class="inv-how__num">3</span>
+          <div>
+            <h2>資料のご提供について</h2>
+            <p>
+              具体的な資料のご提供は、お問い合わせ内容と投資家属性・居住国等を個別に確認させていただいたうえでのご案内となります。
+              本ページ上では投資条件・評価額・利回り等の情報は掲載していません。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="inv-cta-wrap">
+        <a href="#inv-form" class="inv-cta" data-ga="investor_cta_click">事業について問い合わせる・面談を相談する</a>
+      </p>
+
+      <h2 class="inv-h2">IQ121 の事業概要</h2>
+      <p>
+        IQ121 は、離れて暮らす家族の見守り・安否確認から、写真・動画・レシピなどの「家族の記録」、
+        もしものときの「重要情報の整理・共有」までを一つにまとめることを目指すアプリ・サービスです。
+        家族向け情報メディア「親みまもり研究所」を運営するチームが取り組んでいます。
+      </p>
+      <ul class="inv-facts">
+        <li><strong>提供中のプロダクト</strong>：毎日の安否確認に使える無料アプリ「Roll Call」、および写真・動画・レシピ・重要情報・ペットの健康記録などを整理・共有できる「IQ121」アプリを、iOS（App Store）/ Android（Google Play）で公開しています。</li>
+        <li><strong>背景・強み</strong>：家族の見守りをテーマにした情報メディアを運営し、読者の実際の悩みを起点にプロダクトづくりを行っています。</li>
+        <li><strong>プライバシーの考え方</strong>：ユーザー本人が管理する情報を暗号化して扱う設計を重視しています（詳細な技術仕様は個別にご説明します）。</li>
+      </ul>
+
+      <h2 class="inv-h2">進捗の状況</h2>
+      <p>誤解を避けるため、現在の状況を段階ごとに整理してご案内しています。</p>
+      <div class="inv-stage">
+        <div class="inv-stage__col inv-stage__col--done">
+          <h3>提供中</h3>
+          <p>iOS / Android でのアプリ提供（Roll Call・IQ121）。写真・動画・レシピ・重要情報・ペット健康記録の整理・共有。</p>
+        </div>
+        <div class="inv-stage__col inv-stage__col--dev">
+          <h3>準備・開発中</h3>
+          <p>日本での本格展開、Personal AI など機能の拡張。順次ご案内していきます。</p>
+        </div>
+        <div class="inv-stage__col inv-stage__col--talk">
+          <h3>協議・検討中</h3>
+          <p>国内の事業パートナーとの連携などを検討しています（具体的な社名・条件は非公開です）。</p>
+        </div>
+      </div>
+      <p class="inv-small">
+        ※ 売上・契約・導入実績などの個別の数値は、本ページでは公開していません。確認済みの事実に基づき、面談時に可能な範囲でご説明します。
       </p>
 
       <div class="inv-disclaimer" role="note">
         <p>
           本ページは投資勧誘を目的とするものではありません。お問い合わせ内容に応じて、
-          当社IRチームより個別にご連絡します。
+          担当より個別にご連絡します。
         </p>
         <p>
           投資に関する詳細情報の提供にあたっては、居住国・投資家属性・適格性等の確認が
@@ -46,7 +117,8 @@ const breadcrumbs = [
       </p>
     </article>
 
-    <div class="inv-form-wrap">
+    <div class="inv-form-wrap" id="inv-form">
+      <h2 class="inv-h2">お問い合わせ</h2>
       <IQ121InvestorForm />
     </div>
   </div>
@@ -96,5 +168,110 @@ const breadcrumbs = [
   .inv-form-wrap {
     max-width: var(--maxw-prose);
     margin: 1.5rem auto 0;
+    scroll-margin-top: 1.5rem;
+  }
+  .inv-h2 {
+    margin-top: 2rem;
+  }
+  .inv-how {
+    display: grid;
+    gap: 0.9rem;
+    margin: 1.4rem 0;
+  }
+  .inv-how__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem;
+    align-items: start;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.2rem;
+  }
+  .inv-how__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .inv-how__item h2 {
+    font-size: 1rem;
+    margin: 0.1rem 0 0.35rem;
+  }
+  .inv-how__item p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--color-text-muted);
+  }
+  .inv-cta-wrap {
+    margin: 1.6rem 0;
+    text-align: center;
+  }
+  .inv-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 1.8rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    background: var(--color-primary);
+    color: #fff;
+    border: 1px solid var(--color-primary);
+  }
+  .inv-cta:hover {
+    text-decoration: none;
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+  }
+  .inv-facts {
+    line-height: 1.85;
+  }
+  .inv-facts li {
+    margin-bottom: 0.5rem;
+  }
+  .inv-stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.9rem;
+    margin: 1rem 0;
+  }
+  .inv-stage__col {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 1rem;
+    background: var(--color-surface);
+  }
+  .inv-stage__col h3 {
+    font-size: 0.92rem;
+    margin: 0 0 0.4rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--color-border);
+  }
+  .inv-stage__col p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+  .inv-stage__col--done h3 { color: var(--color-primary-dark); border-bottom-color: var(--color-primary); }
+  .inv-stage__col--dev h3 { color: #946200; border-bottom-color: #e3b341; }
+  .inv-stage__col--talk h3 { color: var(--color-text-muted); }
+  @media (max-width: 760px) {
+    .inv-stage {
+      grid-template-columns: 1fr;
+    }
+    .inv-cta {
+      display: flex;
+      width: 100%;
+      box-sizing: border-box;
+    }
   }
 </style>
