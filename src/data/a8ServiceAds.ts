@@ -294,6 +294,29 @@ export const A8_SERVICE_ADS: Record<string, A8ServiceAd> = {
     placementArticles: ['oya-pet-gift-erabikata'],
     notes: ['ペット好きの親への贈り物文脈の主CV。ランキング化しない。健康効能は書かない（用品の用途・区分の事実のみ）。', '成果はWEB注文＋30日以内入金。定期便猫砂は2回目以上継続が条件。LINE経由は対象外＝LINE誘導しない。断定禁止。'],
   },
+
+  // 1stDogCafe（ファーストドッグカフェ）。A8 s00000028003001。犬用品・ドッグウェア・アウトドアグッズの通販。
+  //   ★位置づけ：oya-pet-gift-erabikata の「ペット用品を贈る」節で、犬用品を探す読者向けの控えめな紹介。
+  //     猫用品の ONEKOSAMA（onekosama-pet）とは別枠。混同しない。亡くした直後の読者向け記事には出さない。
+  //   ★公開情報（2026-12-24 検索で確認）：犬用・飼い主用のドッグ＆アウトドアグッズ、ドッグウェア、ドッグ
+  //     フード等を扱う犬専門の通販。取扱ブランド多数。本エントリは成果対象の本店への計測リンクのみを使用。
+  //   ★成果対象外（最重要）：「The BIG店 大型犬専用」「OUTLET店」での購入は成果対象外。両店へ誘導せず、
+  //     大型犬専用店での購入を勧める訴求もしない。本リンク（4BIXKO）は成果対象の本店リンク。
+  //   ★人物画像は使用しない＝提供バナー（bgt）は使わず、本店 ejp のテキストリンクのみ（計測URL改変なし）。
+  //     送料無料・クーポン・価格・在庫は掲載時点のみで恒久条件として断定しない。実購入・実使用の創作レビュー禁止。
+  //   ★成果条件・報酬は内部管理情報（Ops参照）。本人申込/ポイント等の可否はA8条件に従う。
+  '1stdogcafe-pet': {
+    id: '1stdogcafe-pet', network: 'a8', advertiserName: '1stDogCafe（ファーストドッグカフェ）',
+    programName: '1stdogcafe', programId: 's00000028003001',
+    clickUrl: 'https://px.a8.net/svt/ejp?a8mat=4BIXKO+A9Q87U+602M+5YZ75',
+    imageUrl: '', trackingPixelUrl: '',
+    imageWidth: 0, imageHeight: 0, category: 'pet-goods', isActive: true, approvalStatus: 'approved', disclosure: 'PR',
+    title: '犬と暮らす家族への犬用品の選択肢',
+    description: 'ドッグウェアや犬用のアウトドアグッズなど、犬用品を扱う犬専門の通販の一つです。犬と暮らす親や、親の愛犬への贈り物の選択肢に。取扱商品・価格・送料・在庫は公式サイトの最新情報をご確認ください（2026年12月24日確認）。',
+    cta: '犬用品・ドッグウェアを見る', imageAlt: '',
+    placementArticles: ['oya-pet-gift-erabikata'],
+    notes: ['犬用品を探す読者向けの控えめな紹介。猫用品の onekosama-pet とは別枠。ランキング化しない。', '成果対象外：The BIG店（大型犬専用）・OUTLET店。両店へ誘導せず大型犬専用店での購入を勧めない。本リンクは本店（4BIXKO）。', '人物画像不使用＝バナー不使用のテキストリンク。送料無料/クーポン/価格/在庫は恒久条件として断定しない。創作レビュー禁止。'],
+  },
   // Takashirt（タカシャツ／株式会社高旗）。A8 プログラム番号 26-0421（s00000027462001）。
   //   ★2026-10-20 18:00 にA8プログラム終了（成果報酬が発生しないため撤去）。既存の終了処理パターンに
   //     準拠し、isActive:false / approvalStatus:'ended' / endedAt を設定、clickUrl・imageUrl・
