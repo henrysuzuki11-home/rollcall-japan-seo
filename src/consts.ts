@@ -158,6 +158,10 @@ export interface Category {
   seoTitle?: string;
   /** 一覧ページ用のmeta description（省略時は description）。 */
   seoDescription?: string;
+  /** 一覧上部に追加表示する導入文（省略時は description のみ）。検索意図への導線を厚くする用途。 */
+  intro?: string[];
+  /** 一覧上部に置く「タイプ別に選ぶ」注目記事リンク（省略時は非表示）。 */
+  highlights?: { label: string; slug: string }[];
 }
 
 export const CATEGORIES: Category[] = [
@@ -198,6 +202,18 @@ export const CATEGORIES: Category[] = [
     seoTitle: '見守りアプリのおすすめと選び方・比較｜親の見守りに【2026年版】',
     seoDescription:
       '親の見守りアプリの選び方・比較と使い方をまとめた記事一覧です。安否確認・GPS・カメラなどタイプ別の違いや、スマホが苦手な親でも使えるか、無料で始められるかという視点から、わが家に合うアプリ選びを解説します。',
+    intro: [
+      '「見守りアプリ」といっても、毎日の安否確認・位置がわかるGPS・室内を映すカメラなど、担う役割はさまざまです。すべてを一つでまかなうより、わが家の心配ごとに合うタイプを選ぶのが失敗しないコツです。',
+      'まず下の「タイプ別に選ぶ」から、気になる切り口の記事に進んでみてください。無料で始めたい方・スマホが苦手な親に使ってもらいたい方向けの入口もまとめています。',
+    ],
+    highlights: [
+      { label: 'まず全体像：おすすめをタイプ別に比較', slug: 'mimamori-app-osusume-hikaku-2026' },
+      { label: '選び方：失敗しない5つのチェックポイント', slug: 'mimamori-app-erabikata' },
+      { label: 'GPS・スマートタグで位置を知る', slug: 'mimamori-gps-hikaku' },
+      { label: 'カメラで室内の様子を確認する', slug: 'mimamori-camera-hikaku' },
+      { label: '無料で始められるサービスから探す', slug: 'muryou-anpi-kakunin-app' },
+      { label: 'アプリとサービスの違いを知る', slug: 'mimamori-app-service-chigai' },
+    ],
   },
   {
     slug: 'oyako-anshin',

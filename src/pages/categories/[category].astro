@@ -39,7 +39,23 @@ const breadcrumbs = [
       <span class="cat-icon page-icon" aria-hidden="true">{cat.icon}</span>
       <h1>{cat.name}</h1>
       <p class="page-desc">{cat.description}</p>
+      {cat.intro && cat.intro.map((p) => <p class="page-intro">{p}</p>)}
     </header>
+
+    {
+      cat.highlights && cat.highlights.length > 0 && (
+        <nav class="cat-highlights" aria-label="タイプ別に選ぶ">
+          <h2>タイプ別に選ぶ</h2>
+          <ul>
+            {cat.highlights.map((h) => (
+              <li>
+                <a href={withBase(`/articles/${h.slug}/`)}>{h.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
 
     {
       articles.length > 0 ? (
@@ -93,6 +109,36 @@ const breadcrumbs = [
     margin: 0;
     line-height: 1.8;
     max-width: 640px;
+  }
+  .page-intro {
+    color: var(--color-text);
+    margin: 0.9rem 0 0;
+    line-height: 1.9;
+    max-width: 680px;
+  }
+  .cat-highlights {
+    margin: 0 0 1.8rem;
+    padding: 1.1rem 1.3rem;
+    background: var(--color-primary-light);
+    border-radius: 12px;
+  }
+  .cat-highlights h2 {
+    font-size: 1.05rem;
+    margin: 0 0 0.7rem;
+  }
+  .cat-highlights ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.5rem 1.2rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .cat-highlights a {
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    line-height: 1.6;
+    display: inline-block;
   }
   .article-grid {
     display: grid;
